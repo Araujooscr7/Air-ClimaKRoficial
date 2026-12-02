@@ -1,0 +1,483 @@
+/* =========================================
+   VARIÁVEIS E RESET
+   ========================================= */
+   :root {
+    --azul-royal: #0055D4;
+    --azul-claro: #3399FF;
+    --preto: #1A1A1A;
+    --cinza-texto: #555555;
+    --cinza-fundo: #F4F9FC;
+    --branco: #FFFFFF;
+    --wpp: #25D366;
+    --font: 'Poppins', sans-serif;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* Rolagem suave entre as seções */
+  }
+  
+  body {
+    font-family: var(--font);
+    color: var(--preto);
+    background-color: var(--branco);
+    line-height: 1.6;
+  }
+  
+  a { text-decoration: none; }
+  ul { list-style: none; }
+  
+  /* =========================================
+     HEADER (MENU FIXO)
+     ========================================= */
+  header {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+  }
+  
+  .header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  /* Logo no Header */
+  .logo-area { display: flex; align-items: center; }
+  .logo-img { height: 120px; width: auto; object-fit: contain; }
+  
+  /* Links do Menu */
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+  
+  .nav-link {
+    color: var(--preto);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+  }
+  
+  .nav-link:hover { color: var(--azul-royal); }
+  
+  /* Botão do Header */
+  .btn-header {
+    background-color: var(--azul-royal);
+    color: var(--branco);
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.3s;
+  }
+  
+  .btn-header:hover {
+    background-color: var(--azul-claro);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 85, 212, 0.3);
+  }
+  
+  /* Menu Mobile (Escondido no PC) */
+  .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; color: var(--azul-royal); }
+  
+  /* =========================================
+     HERO SECTION (BANNER PRINCIPAL)
+     ========================================= */
+  .hero {
+    height: 90vh;
+    min-height: 600px;
+    /* Imagem de fundo ilustrativa de ar condicionado */
+    background: linear-gradient(rgba(0, 85, 212, 0.7), rgba(0, 40, 100, 0.8)), url(header.png) center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    margin-top: 80px; /* Compensa o header fixo */
+  }
+  
+  .hero-content { max-width: 800px; color: var(--branco); }
+  
+  .hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  
+  .hero p {
+    font-size: 1.2rem;
+    margin-bottom: 35px;
+    font-weight: 300;
+  }
+  
+  .btn-principal {
+    display: inline-block;
+    background-color: var(--wpp);
+    color: var(--branco);
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+  }
+  
+  .btn-principal:hover {
+    background-color: #1EBE5B;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(37, 211, 102, 0.5);
+  }
+  
+  .btn-principal i { margin-right: 10px; font-size: 1.3rem; vertical-align: middle; }
+  
+  /* =========================================
+     ESTILOS GERAIS DE SEÇÃO
+     ========================================= */
+  .section { padding: 90px 20px; }
+  .bg-cinza { background-color: var(--cinza-fundo); }
+  
+  .section-title {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  
+  .section-title h2 {
+    font-size: 2.2rem;
+    color: var(--azul-royal);
+    margin-bottom: 10px;
+  }
+  
+  .linha-decorativa {
+    width: 70px;
+    height: 4px;
+    background-color: var(--azul-claro);
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+  
+  /* =========================================
+     SERVIÇOS
+     ========================================= */
+  .grid-servicos {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+  
+  .card-servico {
+    background: var(--branco);
+    padding: 40px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+    border-bottom: 4px solid transparent;
+  }
+  
+  .card-servico:hover {
+    transform: translateY(-10px);
+    border-bottom-color: var(--azul-royal);
+    box-shadow: 0 15px 40px rgba(0, 85, 212, 0.1);
+  }
+  
+  .icon-servico {
+    font-size: 3rem;
+    color: var(--azul-claro);
+    margin-bottom: 20px;
+  }
+  
+  .card-servico h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--preto);
+  }
+  
+  .card-servico p {
+    color: var(--cinza-texto);
+    font-size: 0.95rem;
+  }
+  
+  /* =========================================
+     DIFERENCIAIS
+     ========================================= */
+  .grid-diferenciais {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .card-diferencial {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .icon-diferencial {
+    font-size: 2.5rem;
+    color: var(--azul-royal);
+    margin-bottom: 15px;
+    background: #E6F0FF;
+    width: 80px;
+    height: 80px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  
+  .card-diferencial h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+  
+  .card-diferencial p {
+    color: var(--cinza-texto);
+    font-size: 0.9rem;
+  }
+  
+  /* =========================================
+     SOBRE
+     ========================================= */
+  .sobre-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+  }
+  
+  .sobre-imagem { flex: 1; min-width: 300px; }
+  
+  .sobre-imagem img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+  
+  .sobre-texto { flex: 1; min-width: 300px; }
+  
+  .sobre-texto h2 {
+    font-size: 2.2rem;
+    color: var(--azul-royal);
+  }
+  
+  .sobre-texto p {
+    color: var(--cinza-texto);
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+  }
+  
+  /* =========================================
+     FAQ (PERGUNTAS FREQUENTES)
+     ========================================= */
+  .faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .faq-item {
+    background: var(--branco);
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+  }
+  
+  .faq-pergunta {
+    width: 100%;
+    text-align: left;
+    padding: 20px;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--preto);
+    cursor: pointer;
+    font-family: var(--font);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+  }
+  
+  .faq-pergunta:hover { color: var(--azul-royal); }
+  
+  .faq-pergunta i {
+    transition: transform 0.3s;
+    color: var(--azul-royal);
+  }
+  
+  .faq-resposta {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 20px;
+    color: var(--cinza-texto);
+  }
+  
+  .faq-item.active .faq-resposta { padding-bottom: 20px; }
+  .faq-item.active .faq-pergunta i { transform: rotate(180deg); }
+  
+  /* =========================================
+     RODAPÉ
+     ========================================= */
+  footer {
+    background-color: #0A192F;
+    color: #A0AAB2;
+    padding: 60px 20px 20px 20px;
+  }
+  
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  
+  .footer-col { flex: 1; min-width: 250px; }
+  
+  .logo-footer {
+    height: 50px;
+    margin-bottom: 20px;
+    background: var(--branco);
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+  
+  .footer-col h3 {
+    color: var(--branco);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+  }
+  
+  .footer-col p {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .redes-sociais { display: flex; gap: 15px; }
+  
+  .redes-sociais a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    color: var(--branco);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    transition: 0.3s;
+  }
+  
+  .redes-sociais a:hover {
+    background: var(--azul-claro);
+    transform: translateY(-3px);
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.9rem;
+  }
+  
+  /* =========================================
+     BOTÃO FLUTUANTE WHATSAPP
+     ========================================= */
+  .whatsapp-flutuante {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--wpp);
+    color: var(--branco);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    transition: 0.3s;
+    animation: pulse 2s infinite;
+  }
+  
+  .whatsapp-flutuante:hover {
+    transform: scale(1.1);
+    background-color: #1EBE5B;
+  }
+  
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+  
+  /* =========================================
+     RESPONSIVIDADE (TABLET E CELULAR)
+     ========================================= */
+  @media (max-width: 900px) {
+    .hero h1 { font-size: 2.5rem; }
+    
+    /* Menu Mobile */
+    .menu-toggle { display: block; }
+    
+    .nav-menu {
+      position: absolute;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      background: var(--branco);
+      flex-direction: column;
+      padding: 20px 0;
+      box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+      clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+      transition: 0.4s ease-in-out;
+      gap: 15px;
+    }
+    
+    .nav-menu.active {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    
+    .btn-header { width: 80%; text-align: center; margin-top: 10px; }
+    
+    .sobre-container { flex-direction: column; }
+    .sobre-imagem { width: 100%; }
+  }
+  
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .hero p { font-size: 1rem; }
+    .section-title h2 { font-size: 1.8rem; }
+    .btn-principal { padding: 14px 20px; font-size: 1rem; width: 100%; }
+    .whatsapp-flutuante { width: 50px; height: 50px; font-size: 1.6rem; bottom: 20px; right: 20px; }
+  }
